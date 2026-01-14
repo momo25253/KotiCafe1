@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KotiCafe | ゆるっとつながり、じぶんを掘りおこす場所</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .bg-koti-warm { background-color: #fdfaf6; }
+        .text-koti-green { color: #4a6741; }
+        .bg-koti-green { background-color: #4a6741; }
+        .hero-gradient {
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                        url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .leaf-shape {
+            border-radius: 0 50% 0 50%;
+        }
+        .img-card {
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        .img-card:hover {
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body class="bg-koti-warm text-stone-800">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/70 backdrop-blur-md border-b border-stone-100">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 bg-koti-green leaf-shape flex items-center justify-center">
+                    <i data-lucide="coffee" class="text-white w-5 h-5"></i>
+                </div>
+                <span class="text-xl font-bold tracking-wider text-koti-green uppercase">KotiCafe</span>
+            </div>
+            <div class="hidden md:flex space-x-8 text-sm font-medium tracking-widest">
+                <a href="#about" class="hover:text-koti-green transition">ABOUT</a>
+                <a href="#topics" class="hover:text-koti-green transition">TOPICS</a>
+                <a href="#mission" class="hover:text-koti-green transition">MISSION</a>
+                <a href="https://note.com/coaching15min" target="_blank" class="text-stone-400 hover:text-koti-green transition">NOTE</a>
+            </div>
+            <button class="md:hidden" id="menu-btn">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-[80vh] flex items-center justify-center text-white hero-gradient">
+        <div class="max-w-4xl mx-auto text-center px-6">
+            <h1 class="text-6xl md:text-8xl font-bold tracking-tighter mb-4 drop-shadow-lg">
+                KotiCafe
+            </h1>
+            <p class="text-lg md:text-2xl font-light tracking-[0.2em] drop-shadow-md">
+                ゆるっとつながり、じぶんを掘りおこす場所
+            </p>
+        </div>
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+            <i data-lucide="chevron-down" class="w-8 h-8 opacity-70"></i>
+        </div>
+    </header>
+
+    <!-- Visual Intro -->
+    <section class="py-20 px-6 max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="img-card h-64 shadow-lg">
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=800" alt="Cafe atmosphere" class="w-full h-full object-cover">
+            </div>
+            <div class="img-card h-64 shadow-lg md:mt-12">
+                <img src="https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&q=80&w=800" alt="Greenery" class="w-full h-full object-cover">
+            </div>
+            <div class="img-card h-64 shadow-lg">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=800" alt="Relaxing space" class="w-full h-full object-cover">
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-6 bg-white">
+        <div class="max-w-4xl mx-auto text-center fade-in">
+            <h2 class="text-3xl font-bold mb-10 inline-block relative">
+                KotiCafeについて
+                <span class="absolute -bottom-2 left-0 w-full h-1 bg-koti-green/20 rounded-full"></span>
+            </h2>
+            <div class="text-stone-600 leading-loose space-y-6">
+                <p>
+                    オンラインコミュニティ「Koti＋」の中で月2回開催されているおしゃべり会です。
+                </p>
+                <p>
+                    北欧の言葉で「家」を意味する「Koti」のように、<br class="hidden md:block">
+                    心の鎧をぬいで、ゆったりとくつろげる時間を大切にしています。
+                </p>
+                <p>
+                    一人では気づけなかった自分の想いや、小さなひらめき。<br class="hidden md:block">
+                    誰かの言葉に耳を傾け、自分の言葉をそっと置いてみる。
+                </p>
+                <p class="font-medium text-koti-green pt-4">
+                    そんな心地よい循環が生まれる場所です。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Topics Section -->
+    <section id="topics" class="py-20 px-6 bg-stone-50">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl font-bold mb-4 italic">Topics</h2>
+                <p class="text-stone-500">お話しするテーマは一例です。その日の空気感や、<br class="md:hidden">時には特定のアジェンダに沿って進めることもあります。</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8 fade-in">
+                    <div class="flex items-start space-x-6">
+                        <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm shrink-0">
+                            <i data-lucide="sun" class="text-orange-400 w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg mb-2">日々の小さな気づき</h3>
+                            <p class="text-sm text-stone-500">今気になっていること、やりたいこと、ちょっとした悩み。</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-6">
+                        <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm shrink-0">
+                            <i data-lucide="zap" class="text-blue-400 w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg mb-2">AI・テクノロジーのシェア</h3>
+                            <p class="text-sm text-stone-500">新しいツールの使い方や、これからの暮らしの話。</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-6">
+                        <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm shrink-0">
+                            <i data-lucide="coffee" class="text-green-400 w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg mb-2">仕事と暮らしのバランス</h3>
+                            <p class="text-sm text-stone-500">働き方のこと、大切にしたい価値観のこと。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="rounded-[40px] overflow-hidden shadow-2xl fade-in order-first md:order-last">
+                    <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&q=80&w=1000" alt="Notebook and coffee" class="w-full h-full object-cover aspect-[4/5]">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section id="mission" class="py-24 px-6 bg-[#4a6741] text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&q=80&w=2000" class="w-full h-full object-cover" alt="Forest background">
+        </div>
+        <div class="max-w-4xl mx-auto relative z-10 text-center fade-in">
+            <p class="text-sm tracking-[0.4em] uppercase mb-8 opacity-80">Koti＋ Mission</p>
+            <h2 class="text-3xl md:text-5xl font-bold leading-snug mb-12 drop-shadow-md">
+                つながりの中でじぶんを掘りおこし、<br>
+                小さなアクションが自然と生まれる場をつくる
+            </h2>
+            <div class="w-16 h-px bg-white/50 mx-auto mb-12"></div>
+            <p class="text-lg opacity-90 font-light italic">KotiCafeはそんな場所。</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white py-16 px-6">
+        <div class="max-w-6xl mx-auto text-center">
+            <div class="flex items-center justify-center space-x-3 mb-8">
+                <div class="w-8 h-8 bg-koti-green leaf-shape"></div>
+                <span class="text-2xl font-bold tracking-widest text-koti-green uppercase">KotiCafe</span>
+            </div>
+            <nav class="flex justify-center space-x-8 mb-12 text-sm text-stone-400">
+                <a href="https://note.com/coaching15min" target="_blank" class="hover:text-koti-green transition">NOTE</a>
+                <a href="#" class="hover:text-koti-green transition">INSTAGRAM</a>
+                <a href="#" class="hover:text-koti-green transition">CONTACT</a>
+            </nav>
+            <p class="text-xs text-stone-300 tracking-widest">© 2024 Koti＋</p>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu Modal -->
+    <div id="menu-modal" class="fixed inset-0 z-[100] bg-white hidden flex-col items-center justify-center p-6">
+        <button id="close-menu" class="absolute top-6 right-6 p-2">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+        <div class="flex flex-col space-y-8 text-2xl font-bold text-center">
+            <a href="#about" class="nav-link">ABOUT</a>
+            <a href="#topics" class="nav-link">TOPICS</a>
+            <a href="#mission" class="nav-link">MISSION</a>
+            <a href="https://note.com/coaching15min" target="_blank" class="text-koti-green">NOTE</a>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // Mobile Menu
+        const menuBtn = document.getElementById('menu-btn');
+        const closeBtn = document.getElementById('close-menu');
+        const menuModal = document.getElementById('menu-modal');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        menuBtn.onclick = () => menuModal.classList.remove('hidden');
+        closeBtn.onclick = () => menuModal.classList.add('hidden');
+        navLinks.forEach(link => link.onclick = () => menuModal.classList.add('hidden'));
+
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
